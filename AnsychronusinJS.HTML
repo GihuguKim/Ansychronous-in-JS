@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Async Loading Project</title>
+</head>
+
+<body>
+    <h2 id="status">Loading...</h2>
+
+    <script>
+        // Asynchronous function to simulate a loading process
+        async function fakeLoading() {
+            let status = document.getElementById("status");
+
+            console.log("Step 1: Start loading...");
+            status.innerText = "⏳ Loading...";
+
+            // Wait for 2 seconds
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            console.log("Step 2: Almost done...");
+            status.innerText = "⚡ Almost done...";
+
+            // Wait for 1 more second
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            console.log("Step 3: Finished!");
+            status.innerText = "✅ Loading Complete!";
+        }
+
+        // Run the async function
+        fakeLoading();
+    </script>
+</body>
+
+</html>
